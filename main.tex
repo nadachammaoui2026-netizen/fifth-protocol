@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,amsmath,float}
+\graphicspath{{evidences/}{../evidences/}}
+
+\title{The Fifth Protocol\\Investigation Report}
+\author{Nada Chammaoui\\1ère LIG 3}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+% Placez votre photo (photo.jpg) a la racine du projet
+\IfFileExists{photo.jpg}{\begin{center}\includegraphics[height=3.5cm]{photo.jpg}\end{center}}{}
+
+\section{Introduction}
+At 02:17, the security system of Research Facility 17 detected someone who should not be there.
+We have four guests. All of them say they are human, but one is not. In this report, I check the files
+one by one to find out who it is.
+
+\section{Suspect File}
+\subsection{Profiles}
+\begin{itemize}
+\item \textbf{Guest 1, Daniel Mercer} (29, British, mechanical engineer): arrived 00:48 for a technical
+consultation; tense; documents verified, no prior incidents.
+\item \textbf{Guest 2, Elena Moretti} (32, Italian, medical researcher): arrived 00:53 for a research
+meeting; emotional; credentials verified.
+\item \textbf{Guest 3, Adrian Cole} (27, Canadian, data analyst): arrived 01:06 for a systems audit;
+unusually calm; employment history only partially verified; parts of the access record missing.
+\item \textbf{Guest 4, Claire Bennett} (41, French, legal consultant): arrived 01:14 for a contract
+review; fully cooperative; documents verified.
+\end{itemize}
+
+\subsection{Photographs}
+The four guests are shown in Figure~\ref{fig:guests}. The evidence files \texttt{guest\_1.jpg} and
+\texttt{guest\_2.jpg} are matched to Elena and Daniel by their visible appearance, since their numbering
+differs from the registry.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.36\textwidth]{guest_2.jpg} & \includegraphics[width=0.36\textwidth]{guest_1.jpg}\\
+Daniel Mercer & Elena Moretti\\[4pt]
+\includegraphics[width=0.36\textwidth]{guest_3.jpg} & \includegraphics[width=0.36\textwidth]{guest_4.jpg}\\
+Adrian Cole & Claire Bennett
+\end{tabular}
+\caption{The four guests of Research Facility 17}
+\label{fig:guests}
+\end{figure}
+
+\subsection{Observations}
+When I looked at the photos, the four guests were sitting almost the same way. Then I looked at
+the table: in Adrian Cole's photo I can see a face in the reflection. I did not see this in the other photos.
+
+\section{Medical Evidence}
+The Biological Deviation Index is
+\begin{equation}
+B = 10\,|T-37| + |P-80|
+\label{eq:b}
+\end{equation}
+Using Equation~\eqref{eq:b}:
+\begin{align*}
+B_1 &= 10|36.8-37| + |82-80| = 4 & B_2 &= 10|37.1-37| + |91-80| = 12\\
+B_3 &= 10|35.6-37| + |48-80| = 46 & B_4 &= 10|36.7-37| + |76-80| = 7
+\end{align*}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+Guest & $T$ ($^\circ$C) & $P$ (bpm) & SpO$_2$ (\%) & BP (mmHg) & $B$\\
+\hline
+Daniel Mercer & 36.8 & 82 & 98 & 124/79 & 4\\
+Elena Moretti & 37.1 & 91 & 97 & 131/84 & 12\\
+Adrian Cole & \textbf{35.6} & \textbf{48} & 100 & 109/68 & \textbf{46}\\
+Claire Bennett & 36.7 & 76 & 99 & 118/74 & 7\\
+\hline
+\end{tabular}
+\caption{Medical measurements and Biological Deviation Index}
+\label{tab:med}
+\end{table}
+
+In Table~\ref{tab:med}, Adrian Cole is the one that stands out. His temperature and his pulse are both
+lower than normal, and the doctor got the same result twice. Still, I did not want to decide only from
+these numbers.
+
+\section{Security Record}
+\begin{enumerate}
+\item 01:51--01:52: Guest 3 is denied access to Laboratory Sector D and tries again.
+\item 01:53--01:54: biometric verification is initiated and fails.
+\item 01:55: a manual security override is requested.
+\item 01:57--02:04: the Sector D camera feed is interrupted.
+\item 02:01: Guest 3's badge is detected near the Sector D exit.
+\item 02:17: the security alert is triggered.
+\end{enumerate}
+The log says a failed scan can have several causes, so it is not proof alone. But one of these causes
+is ``unmatched biological characteristics'', which fits with the medical results.
+
+\section{Recovered Archive and Keyword}
+The note in the registry says that the size of an important word shows where to look. After seeing the
+photos, I chose the word \textbf{REFLECTION}. It has 10 letters, so I read line 10 of the archive:
+``Compare the subject with what the camera sees twice.'' This made me compare each guest with his or her
+reflection on the table.
+
+\section{Conclusion}
+\textbf{The non-human guest is Guest 3, Adrian Cole.} The evidence comes from different sources:
+\begin{enumerate}
+\item \textbf{Medical report:} low temperature and pulse, $B=46$ (Table~\ref{tab:med}).
+\item \textbf{Access log:} failed biometric verification, override request and camera interruption at
+Sector D.
+\item \textbf{Photograph and archive:} the distinctive face reflection (Figure~\ref{fig:guests}),
+examined following archive line 10.
+\end{enumerate}
+One clue alone would not be enough for me, but all of them point to the same person.
+
+\bigskip
+\noindent\textbf{Keyword:} REFLECTION
+\end{document}
